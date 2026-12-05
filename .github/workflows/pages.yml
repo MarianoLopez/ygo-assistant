@@ -1,0 +1,80 @@
+# Publica la app en GitHub Pages al hacer merge (push) en main. También se puede correr a mano desde Actions,
+# y corre una vez por semana para traer cartas nuevas de la API de YGOPRODeck.
+# Requisito, una sola vez: Settings → Pages → Build and deployment → Source: «GitHub Actions».
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1' # lunes 07:00 UTC
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tipos y tests (sin red, con el fixture)
+        run: |
+          npm run typecheck
+          npm test
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      # La caché guarda la respuesta de la API y las imágenes entre corridas (RD-05: se bajan una vez).
+      - name: Restaurar caché de datos e imágenes
+        uses: actions/cache@v4
+        with:
+          path: data/.cache
+          key: ygo-data-${{ github.run_id }}
+          restore-keys: ygo-data-
+
+      - name: Generar la base de cartas
+        run: |
+          npm run db:build
+          npm run db:validate
+
+      # La primera vez faltan ~14.000 imágenes: se bajan de a poco y se completan en las corridas siguientes.
+      # Las que falten se ven como un marco de carta.
+      - name: Bajar imágenes que falten
+        run: npm run images:fetch -- --minutes 20
+        continue-on-error: true
+
+      - name: Build
+        run: npm run build
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,41 @@
+{
+  "name": "ygo-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Asistente de interacciones de Yu-Gi-Oh! TCG: escanea o busca cartas, arma la cadena y copia un prompt para un LLM.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:phone": "HTTPS=1 vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:build": "tsx scripts/db/build.ts",
+    "db:build:fixture": "tsx scripts/db/build.ts --from-file data/fixtures/cardinfo.fixture.json --source fixture",
+    "db:update": "tsx scripts/db/update.ts",
+    "db:validate": "tsx scripts/db/validate.ts",
+    "e2e": "node e2e/aluber.cjs",
+    "images:fetch": "tsx scripts/images/fetchAll.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  }
+}

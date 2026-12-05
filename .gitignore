@@ -1,0 +1,25 @@
+# Dependencias y builds
+node_modules
+dist
+*.tsbuildinfo
+vite.config.ts.timestamp-*
+
+# Datos generados: la base y las imágenes se rehacen (db:build, images:fetch); en Pages las genera el workflow
+data/.cache
+public/cards.sqlite
+
+# Material de prueba local (prompts y respuestas de LLMs)
+context/
+
+# Secretos y configuración local (RNF-06: nada de API keys en el repo)
+.env
+.env.*
+.claude/settings.local.json
+
+# Varios
+*.log
+*.tmp
+coverage
+.DS_Store
+.vscode
+.idea

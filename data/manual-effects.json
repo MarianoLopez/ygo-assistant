@@ -1,0 +1,3 @@
+{
+  "_doc": "Correcciones manuales de efectos (RS-04). Clave: passcode de la carta. Valor: lista COMPLETA de efectos que reemplaza a los automáticos de esa carta. Campos por efecto: text, category (activation|ignition|trigger_optional|trigger_mandatory|quick|unclassified), spellSpeed, usesTarget, cost, oncePerTurn (soft|hard|hard+once_that_turn), section (main|pendulum|monster|materials|note). Se aplican después de cada db:build."
+}

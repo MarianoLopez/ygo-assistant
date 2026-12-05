@@ -1,0 +1,116 @@
+# Rol
+Sos juez de Yu-Gi-Oh! TCG. Respondé en español, con nombres y texto de cartas en inglés.
+
+# Instrucciones
+- Usá solo el estado, las cartas y los rulings de abajo; si tu conocimiento los contradice, avisalo.
+- Si falta un dato que cambia la respuesta, preguntalo antes de concluir.
+- Los datos marcados (supuesto) no fueron confirmados; si cambian la respuesta, preguntalo.
+- Respondé: 1) conclusión, 2) resolución link por link, 3) regla aplicada, 4) nivel de certeza.
+
+# Estado del duelo
+Turno: 1 de yo (supuesto) · Fase: Main Phase 1 (supuesto) · Step: no aplica
+Efectos ya usados este turno: no especificado
+Otras cartas relevantes: no especificado
+
+# Cadena (se resuelve del último link al primero)
+## Chain Link 1: Aluber the Jester of Despia · controla: yo (supuesto)
+Activada desde: campo · Estaba Set: no aplica · Columna: no aplica
+Efecto usado: «If this card is Normal or Special Summoned: You can add 1 "Branded" Spell/Trap from your Deck to your hand.» · Categoría: Trigger Effect opcional (inferida), Spell Speed 1 (inferido)
+Costo pagado: sin costo (inferido) · Objetivo: no usa target (inferido)
+## Chain Link 2: Infinite Impermanence · controla: oponente (supuesto)
+Activada desde: campo (supuesto) · Estaba Set: sí (supuesto) · Columna: no especificado
+Efecto usado: «Target 1 face-up monster your opponent controls; negate its effects (until the end of this turn). If this card was Set before activation and is on the field at resolution, for the rest of this turn all other Spell/Trap effects in this column are negated.» (supuesto) · Categoría: Activación de Spell/Trap (inferida), Spell Speed 2 (inferido)
+Costo pagado: sin costo (inferido) · Objetivo: Aluber the Jester of Despia (carta del chain link 1), controla: yo (supuesto), zona: campo
+## Chain Link 3: The Fallen & The Virtuous · controla: yo (supuesto)
+Activada desde: mano (supuesto) · Estaba Set: no (supuesto) · Columna: no aplica
+Efecto usado: «Activate 1 of these effects; ● Send 1 monster that mentions "Fallen of Albaz" from your Extra Deck to the GY, then target 1 face-up card on the field; destroy it.» · Categoría: Activación de Spell/Trap (inferida), Spell Speed 2 (inferido)
+Costo pagado: Envié del Extra Deck al GY un monstruo que menciona "Fallen of Albaz" · Objetivo: Aluber the Jester of Despia (carta del chain link 1), controla: yo (supuesto), zona: campo
+
+# Cartas (metadata y texto completo, una vez cada una)
+## Aluber the Jester of Despia
+Passcode: 62962630 · Tipo: Effect Monster · Atributo: DARK · Race: Fairy · Level 4 · ATK 1800 / DEF ?
+Aparece en: chain link 1
+Texto:
+If this card is Normal or Special Summoned: You can add 1 "Branded" Spell/Trap from your Deck to your hand.
+If a face-up Fusion Monster you control is destroyed by battle, or leaves the field because of an opponent's card effect, while this card is in your GY: You can target 1 Effect Monster your opponent controls; Special Summon this card, and if you do, negate the targeted monster's effects until the end of this turn.
+You can only use 1 "Aluber the Jester of Despia" effect per turn, and only once that turn.
+## Infinite Impermanence
+Passcode: 10045474 · Tipo: Trap Card · Race: Normal
+Aparece en: chain link 2
+Texto:
+Target 1 face-up monster your opponent controls; negate its effects (until the end of this turn). If this card was Set before activation and is on the field at resolution, for the rest of this turn all other Spell/Trap effects in this column are negated.
+You can activate this card from your hand if you control no cards.
+## The Fallen & The Virtuous
+Passcode: 30271097 · Tipo: Spell Card · Race: Quick-Play
+Aparece en: chain link 3
+Texto:
+(This card is always treated as a "Branded" and "Dogmatika" card.)
+Activate 1 of these effects;
+● Send 1 monster that mentions "Fallen of Albaz" from your Extra Deck to the GY, then target 1 face-up card on the field; destroy it.
+● If you control or have in your GY an "Ecclesia" monster: Target 1 monster in either GY; Special Summon it.
+You can only activate 1 "The Fallen & The Virtuous" per turn.
+
+# Rulings aplicables
+## Cadenas y resolución LIFO
+- La cadena se arma link por link: la primera activación es Chain Link 1 (CL1). Tras cada link, el jugador que no lo agregó tiene derecho a responder primero o a pasar; cuando los dos pasan seguidos, la cadena queda cerrada.
+- Se resuelve al revés de como se armó: primero el link más alto, al final CL1.
+- Mientras la cadena se resuelve no se puede activar nada. Lo que se dispare durante la resolución espera a que termine.
+- Las Normal, Quick-Play y Ritual Spells y las Normal y Counter Traps quedan en el campo hasta que se resuelve toda la cadena, y recién ahí van al GY (también las Spell/Trap negadas).
+
+## Carta que deja el campo antes de resolver [borrador, sin revisar]
+- Una carta activada sigue resolviendo su link aunque deje el campo antes (por ejemplo, destruida por un link posterior), salvo que su texto requiera que siga ahí. Lo que dependa de que esté en el campo (como afectar su columna) ya no se aplica.
+- Un efecto activado por un monstruo sigue siendo efecto de monstruo al resolver aunque ese monstruo ya no esté en el campo.
+
+## Spell Speeds
+- Spell Speed 1: Normal, Continuous, Equip, Field y Ritual Spells; Ignition, Trigger y Flip Effects de monstruos. Las Spells (salvo Quick-Play) y los Ignition Effects solo los activa el jugador del turno, en su Main Phase y sin cadena abierta, salvo que el texto diga otra cosa.
+- Spell Speed 2: Quick-Play Spells, Normal y Continuous Traps y Quick Effects de monstruos (los que dicen «Quick Effect» o, en textos viejos, «during either player's turn»).
+- Spell Speed 3: solo las Counter Traps.
+- Desde CL2, cada link necesita un Spell Speed igual o mayor que el del link anterior. Un Spell Speed 1 no puede ser CL2 o más, salvo los Trigger Effects simultáneos, que se ponen primero en la cadena (ver SEGOC). A un Spell Speed 3 solo responde otro Spell Speed 3.
+
+## Tipos de efecto de monstruo [borrador, sin revisar]
+- Continuous Effect: no tiene ":" ni ";", no inicia cadena. Se aplica mientras la carta esté boca arriba en el campo y no esté negada.
+- Ignition Effect (Spell Speed 1): solo se activa en tu propia Main Phase, con el juego abierto (sin cadena en curso).
+- Trigger Effect (Spell Speed 1): se activa cuando se cumple su condición ("When..." / "If..."), en el turno de cualquiera, y espera a que termine la cadena en curso. Si es obligatorio (sin "you can") debe activarse; si es opcional ("you can"), el jugador decide si lo activa.
+- Quick Effect (Spell Speed 2): lleva "(Quick Effect)"; puede activarse en el turno de ambos jugadores, también en respuesta a otra activación.
+- Unclassified Effect: lo que no entra en las categorías anteriores (restricciones, condiciones de invocación). No inicia cadena.
+
+## Spell/Trap: subtipos y restricciones [borrador, sin revisar]
+- Spells: Normal, Continuous, Equip, Field, Quick-Play (Spell Speed 2) y Ritual. Se activan desde la mano en tu Main Phase; la Quick-Play puede activarse desde la mano en cualquier fase de tu turno.
+- Traps: Normal y Continuous (Spell Speed 2) y Counter (Spell Speed 3). Se colocan (Set) boca abajo.
+- Una Trap Set y una Quick-Play Spell Set no pueden activarse el mismo turno en que se colocan, salvo que una carta lo permita. Desde el turno siguiente se activan en cualquier fase del turno de ambos jugadores.
+- Activar una Spell o Trap Card siempre inicia una cadena, aunque su texto no tenga ":" ni ";".
+- Normal y Quick-Play Spells y Normal Traps van al GY después de resolver; las Continuous quedan boca arriba en el campo.
+
+## PSCT: puntuación y costos
+- Un efecto que se activa (y entra en una cadena) tiene ":" o ";" en su texto; si no tiene ninguno, no se activa. La activación de una Spell/Trap siempre entra en una cadena.
+- Antes de ":" van las condiciones de activación. Entre ":" y ";" va lo que se hace al activar: pagar el costo y elegir los targets. Después de ";" va lo que pasa al resolver.
+- El costo se paga al activar, no se activa, no se puede negar y no se devuelve aunque se niegue la activación o el efecto. Si no se puede pagar entero, no se paga nada y no se puede activar.
+- Una carta movida como costo no fue movida «por un efecto»: no cumple los textos que piden expresamente que la mueva un efecto de carta («by a card effect» o similar). Los textos que solo piden que haya sido enviada o movida, sin decir cómo, sí se cumplen con un costo.
+
+## PSCT: conjunciones
+- «A, then B»: primero A y después B; B solo si A ocurrió (si B no puede, A igual ocurre).
+- «A, and if you do, B»: simultáneos; B solo si A ocurrió.
+- «A, and B»: simultáneos; hacen falta los dos.
+- «A, also B»: simultáneos e independientes. «A, also, after that, B»: primero A y después B, independientes.
+
+## Target
+- Un efecto que «target» elige sus objetivos al activarse. En PSCT siempre lo dice con esa palabra (las Equip Spells siempre hacen target). Solo se puede hacer target a cartas en el campo, el GY o desterradas; nunca en la mano, el Deck, el Extra Deck ni a Xyz Material.
+- Si al resolver el objetivo cambió de lugar, ya no es válido y el efecto no lo afecta. No se elige otro objetivo.
+- Si al resolver el texto lo nombra como «that target», el objetivo además tiene que seguir cumpliendo los requisitos (por ejemplo, seguir boca arriba). Si lo nombra como «it», alcanza con que siga en el mismo lugar.
+- No hacen target los efectos que afectan a todo lo que cumple una condición, los que dicen «choose», los que eligen recién al resolver y los que afectan a la activación a la que responden.
+
+## Negar vs destruir [borrador, sin revisar]
+- Negate the activation: la carta o efecto no llega a resolver. Una Spell/Trap cuya activación se niega va al GY. Puede hacerse durante el Damage Step.
+- Negate the effect: la carta sí se activó y su link se resuelve, pero su instrucción no se aplica. La activación ya ocurrió, así que cuenta para los límites por turno. No puede activarse durante el Damage Step salvo que el texto lo permita.
+- Negar no es destruir: un monstruo con los efectos negados sigue en el campo; destruir lo manda fuera del campo. Las protecciones contra destrucción no frenan una negación, ni al revés.
+- Si el objetivo de una negación ya no está en el campo cuando esa negación resuelve, no hay nada que negar y resuelve sin efecto.
+
+## Límites "once per turn" [borrador, sin revisar]
+- "Once per turn:" (suave): vale para esa copia mientras esté boca arriba en el campo. Si sale del campo y vuelve, o se voltea boca abajo y otra vez boca arriba, se reinicia; una segunda copia tiene su propio uso.
+- "You can only use this effect of "X" once per turn" o "You can only use 1 "X" effect per turn" (estricto): se cuenta por jugador y por nombre de carta, en todas las zonas y con cualquier copia. Si el efecto se activa y luego es negado, igual cuenta como usado.
+- "...and only once that turn": además de limitar a un solo efecto de esa carta por turno, ese efecto puede usarse una sola vez.
+- "You can only activate 1 "X" per turn" (límite de activación de la carta): si se niega la activación, se puede activar otra copia ese turno; si solo se niega el efecto, no.
+- Los efectos que el jugador indicó como ya usados este turno cuentan como usados.
+
+# Pregunta
+¿Cómo resuelve la cadena?
