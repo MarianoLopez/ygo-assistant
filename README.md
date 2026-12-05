@@ -12,13 +12,14 @@ App web para el celular: escaneás cartas (passcode) o las buscás por nombre, a
 - Prompt determinista, con opción **Incluir borradores** para las reglas.
 - Estado guardado en el dispositivo (IndexedDB) e **historial** de consultas (localStorage).
 - Publicación en **GitHub Pages** con GitHub Actions al hacer merge en `main`.
+- **PWA:** se instala en el teléfono y funciona sin conexión (base, OCR e imágenes ya vistas).
 
-Fuera de este slice: modo offline/PWA, guardar mazos, enlaces a rulings por carta. Ver `SPEC.md` (Apéndice A).
+Fuera de este slice: guardar mazos, enlaces a rulings por carta. Ver `SPEC.md` (Apéndice A).
 
 ## Requisitos
 
 - Node `^22.12` o superior (Vite 8 y Vitest 5 lo exigen).
-- Internet para `db:build` y para que Tesseract.js se descargue del CDN la primera vez que se abre la cámara.
+- Internet para `db:build`. Tesseract.js viene de npm y la app lo sirve sola (`/tesseract/`).
 
 ## Primeros pasos
 
@@ -85,6 +86,15 @@ El workflow `.github/workflows/pages.yml` genera la base real, baja imágenes, h
 
 La primera corrida no alcanza a bajar todas las imágenes (~14.000, tope de 20 minutos); se guardan en la caché de Actions y las siguientes completan el resto. Para ver localmente un build igual al publicado: `make pages-preview`.
 
+### Instalar como app (PWA)
+
+Abrí el sitio publicado en el teléfono:
+
+- **iPhone (Safari):** Compartir → **Agregar a pantalla de inicio**.
+- **Android (Chrome):** **Instalar app** (aparece solo, o en el menú ⋮).
+
+La primera visita deja guardadas la app y la base de cartas; Tesseract se guarda la primera vez que abrís la cámara. Desde ahí funciona sin conexión. Cuando se publica una versión nueva aparece «Hay una versión nueva · Actualizar». En `npm run dev` no hay service worker: para probar la PWA usá `npm run build && npm run preview`.
+
 ### Caso de prueba: cadena de Aluber
 
 CL1 Aluber the Jester of Despia (yo) → CL2 Infinite Impermanence (oponente, objetivo CL1) → CL3 The Fallen & The Virtuous (yo, objetivo CL1 en el caso principal, CL2 en la variante). Los prompts exactos están en `tests/golden/aluber-principal.txt` y `tests/golden/aluber-variante.txt`; son los que se pegan en el LLM para comprobar los resultados esperados de la sección 6 de `SPEC.md`.
@@ -110,6 +120,8 @@ data/             fixture de prueba y correcciones manuales
 scripts/db/       build, update, validate
 src/core/         lógica pura, incluido el generador de prompt
 src/db, src/ocr   lectura de SQLite (sql.js) y OCR (Tesseract.js)
+scripts/ocr/      sirve Tesseract desde la app (/tesseract/), para el modo sin conexión
+public/icons/     íconos de la PWA (icon.svg es la fuente)
 src/ui            React
 tests/            vitest + golden
 scripts/images/   caché local de imágenes (plugin de Vite) y descarga para publicar
@@ -122,4 +134,4 @@ e2e/              recorrido en navegador
 - El OCR real en la app solo se probó con pocas cartas en un iPhone (en el E2E se simula).
 - Los textos del fixture no están verificados contra el texto oficial.
 - Seis rulings están revisados contra Yugipedia (cadenas, Spell Speeds, PSCT en dos partes, Target, SEGOC, «When» vs «If»). Los demás siguen como borradores y falta revisarlos.
-- Sin modo offline: sin internet no abre la cámara con OCR (Tesseract por CDN).
+- La PWA (instalación y modo sin conexión) se probó en el navegador de escritorio, todavía no instalada en el teléfono.

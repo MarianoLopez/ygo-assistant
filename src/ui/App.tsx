@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { UpdateBanner } from './UpdateBanner.tsx';
 import { autoName, findEntry, isSavedEntry, pushRecent, removeEntry, renameEntry, saveAs, sameScenario, updateEntry, type HistoryEntry } from '../core/history.ts';
 import {
   addCard,
@@ -54,6 +55,15 @@ interface Picking {
 }
 
 export function App() {
+  return (
+    <>
+      <UpdateBanner />
+      <Loader />
+    </>
+  );
+}
+
+function Loader() {
   const state = useCardsDb();
   if (state.status === 'loading') return <main className="app"><p className="loading">Cargando la base de cartas…</p></main>;
   if (state.status === 'error') {

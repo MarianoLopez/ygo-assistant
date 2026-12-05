@@ -8,7 +8,7 @@
 //   npm run preview   (en otra terminal)   y luego   npm run e2e
 //   E2E_URL=http://localhost:4173/  E2E_OUT=carpeta-para-capturas
 //
-// Tesseract.js se baja de un CDN: aquí se reemplaza por un OCR falso que "lee" window.__ocrText.
+// Tesseract.js real es lento y no determinista: aquí se reemplaza por un OCR falso que "lee" window.__ocrText.
 // Por eso este test NO mide la calidad del OCR real; eso se prueba con el teléfono.
 const { chromium } = require('playwright');
 const OUT = process.env.E2E_OUT || require('os').tmpdir();
@@ -18,7 +18,7 @@ const assert = (c, m) => { if (!c) throw new Error('FALLO: ' + m); console.log('
 (async () => {
   const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ['camera', 'clipboard-read', 'clipboard-write'] });
-  // Tesseract viene de un CDN que el entorno no alcanza: se simula con un OCR que "lee" window.__ocrText.
+  // Se simula Tesseract con un OCR que "lee" window.__ocrText (el real se sirve desde /tesseract/).
   await ctx.addInitScript(() => {
     window.__ocrText = '';
     window.Tesseract = { createWorker: async () => ({ setParameters: async () => {}, recognize: async () => ({ data: { text: window.__ocrText } }) }) };

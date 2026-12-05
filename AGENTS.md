@@ -32,6 +32,8 @@ Antes de dar algo por terminado: `npm run typecheck && npm test && npm run build
 | Ruta | Qué hay |
 |---|---|
 | `scripts/images/` | Plugin de Vite: caché local de imágenes de cartas (RD-05), copia al build y `fetchAll.ts` |
+| `scripts/ocr/` | Plugin de Vite: sirve Tesseract.js, su core y el modelo desde `/tesseract/` (nada de CDN, para el modo sin conexión) |
+| `vite.config.ts` | PWA (`vite-plugin-pwa`): manifest, precache y caché de base, Tesseract e imágenes (SPEC A.8) |
 | `.github/workflows/pages.yml` | Publicación en GitHub Pages al hacer push a `main` |
 | `scripts/db/` | `build.ts`, `update.ts`, `validate.ts` y `lib/` (API, esquema, separador de efectos, validación) |
 | `rules/*.md` | Un archivo por concepto de ruling (ver `rules/README.md`) |
@@ -40,7 +42,7 @@ Antes de dar algo por terminado: `npm run typecheck && npm test && npm run build
 | `src/core/` | Lógica pura: tipos, búsqueda, escenario (costo/objetivo/contexto), reglas de activación, historial, **generador de prompt** |
 | `src/db/cardsDb.ts` | Lectura de la SQLite con sql.js (navegador y Node) |
 | `src/ocr/` | Lectura del passcode con Tesseract.js |
-| `src/ui/` | React. Solo presentación y orquestación: mesa (`ChainBoard`, con arrastre), hoja por carta (`LinkSheet`), asistente (`Wizard`, pasos en `src/core/wizard.ts`), historial (`HistorySheet`), iconos propios (`icons.tsx`) |
+| `src/ui/` | React. Solo presentación y orquestación: mesa (`ChainBoard`, con arrastre), hoja por carta (`LinkSheet`), asistente (`Wizard`, pasos en `src/core/wizard.ts`), historial (`HistorySheet`), iconos propios (`icons.tsx`), aviso de versión nueva de la PWA (`UpdateBanner`) |
 | `tests/` | Vitest. `tests/golden/` guarda los prompts de la sección 6 |
 
 ## Reglas que no se rompen
@@ -53,6 +55,7 @@ Antes de dar algo por terminado: `npm run typecheck && npm test && npm run build
 - **Usá «yo» y «oponente»** en todo el prompt y en los rulings (RP-04). Nada de «rival», «jugador 1»…
 - **Imágenes:** no se enlazan en caliente (RD-05). Se piden a `/card-img/...`, que el plugin `scripts/images/cardImagesPlugin.ts` descarga una vez y cachea en `data/.cache/images`. Siempre tiene que haber respaldo visual sin imagen (marco CSS en `CardArt`).
 - **Privacidad:** las imágenes de la cámara no salen del dispositivo (RNF-04). No guardes API keys en el código (RNF-06).
+- **Sin conexión (RNF-01):** no agregues recursos de un CDN. Todo lo que la app usa se sirve desde la propia app, así el service worker lo puede guardar.
 - **Base separada de los datos del usuario** (RD-06): escenario en curso y preferencias en IndexedDB (`src/storage.ts`), historial en localStorage (`src/history.ts`), nunca dentro de `cards.sqlite`. Si cambia la forma del escenario, actualizá `migrateScenario` para no perder lo guardado.
 - **La base se genera, no se edita a mano.** Para corregir un efecto mal inferido: `data/manual-effects.json` y `npm run db:build`.
 - Los tests no usan red. Si cambia el formato del prompt, revisá el diff de `tests/golden/*.txt` a mano y regeneralos con `UPDATE_GOLDEN=1 npm test`.

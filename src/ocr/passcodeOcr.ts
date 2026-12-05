@@ -2,13 +2,20 @@
 // con el mismo recorte que se lee (RF-09); el recorte se escala a ~360 px de alto, se pasa por un umbral local
 // (prep.ts) y se lee solo con dígitos, en modo bloque (psm 6) y disperso (psm 11) a la vez, con dos workers.
 // Entre lectura y lectura se guarda el cuadro más nítido (BestFrame): un temblor no arruina el ciclo.
-// Las imágenes se procesan en el dispositivo y no se envían a ningún servidor (RNF-04); lo único que se descarga
-// de internet es el propio Tesseract y su modelo, la primera vez.
+// Las imágenes se procesan en el dispositivo y no se envían a ningún servidor (RNF-04). Tesseract y su modelo se
+// sirven desde la propia app (/tesseract/, ver scripts/ocr/tesseractAssetsPlugin.ts) y el service worker los
+// guarda la primera vez que se abre la cámara: después el escaneo anda sin conexión.
 import { coverCrop, guideToVideo } from '../core/geometry.ts';
 import { applyVariant, sharpness, type Variant } from './prep.ts';
 import type { PasscodeMatch, PasscodeVote } from '../core/passcodeVote.ts';
 
-const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';
+/** Carpeta de Tesseract en la app, como URL absoluta (el worker no resuelve rutas relativas a la página). */
+const tessUrl = (rel: string) => new URL(`${import.meta.env.BASE_URL}tesseract/${rel}`, location.href).href;
+const TESSERACT_OPTIONS = () => ({
+  workerPath: tessUrl('worker.min.js'),
+  corePath: tessUrl('core'),
+  langPath: tessUrl('lang'),
+});
 
 interface TessWorker {
   recognize(image: HTMLCanvasElement): Promise<{ data: { text: string } }>;
@@ -16,7 +23,7 @@ interface TessWorker {
 }
 declare global {
   interface Window {
-    Tesseract?: { createWorker(lang: string): Promise<TessWorker> };
+    Tesseract?: { createWorker(lang: string, oem?: number, options?: Record<string, string>): Promise<TessWorker> };
   }
 }
 
@@ -29,15 +36,15 @@ export function getWorkers(): Promise<TessWorker[]> {
     if (!window.Tesseract) {
       await new Promise<void>((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = TESSERACT_URL;
+        s.src = tessUrl('tesseract.min.js');
         s.onload = () => resolve();
-        s.onerror = () => reject(new Error('no se pudo descargar Tesseract (¿sin conexión?)'));
+        s.onerror = () => reject(new Error('no se pudo cargar Tesseract (¿sin conexión y sin haber abierto la cámara antes?)'));
         document.head.append(s);
       });
     }
     return Promise.all(
       PASSES.map(async ({ psm }) => {
-        const w = await window.Tesseract!.createWorker('eng');
+        const w = await window.Tesseract!.createWorker('eng', 1, TESSERACT_OPTIONS()); // OEM 1: LSTM
         await w.setParameters({ tessedit_char_whitelist: '0123456789', tessedit_pageseg_mode: psm });
         return w;
       }),

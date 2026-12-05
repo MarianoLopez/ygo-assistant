@@ -637,3 +637,25 @@ button.small { min-height: 34px; padding: 4px 12px; font-size: 0.82rem; margin-t
 .hist-text small { color: var(--muted); font-size: 0.72rem; }
 .hist-actions { display: flex; flex: none; }
 .hist-actions button { min-height: 36px; padding: 4px 8px; font-size: 0.78rem; }
+
+/* PWA: aviso de versión nueva y de modo sin conexión */
+.pwa-banner {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 16px);
+  padding: 8px 10px 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--panel-2);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  font-size: 0.88rem;
+}
+.pwa-banner button { min-height: 34px; padding: 4px 12px; }
+.pwa-banner.ok { color: var(--ok); padding-right: 14px; }
